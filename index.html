@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Calculator</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+<header><h1>Calculator</h1><div>
+ <button data-open="history">History</button> <button data-open="favorites">Favorites</button> <button id="themeBtn">Theme</button> <button id="soundBtn"></button>
+</div></header>
+<nav><button data-mode="simple">Simple</button><button data-mode="scientific">Scientific</button><button data-mode="percentage">Percentage</button></nav>
+<section id="calc">
+ <div class="display"><small id="mem"></small><div id="expr">0</div><output id="result" aria-live="polite"></output></div>
+ <div class="bar"><button id="angle">DEG</button><button data-m="MC">MC</button><button data-m="MR">MR</button><button data-m="M+">M+</button><button data-m="M-">M−</button><button id="copy">Copy</button><button id="fav">★ Save</button></div>
+ <div id="sci" class="keys sci"></div><div id="keys" class="keys"></div>
+</section>
+<section id="percent">
+ <label>Calculation<select id="pMode"><option value="of">A% of B</option><option value="up">% increase from A to B</option><option value="down">% decrease from A to B</option><option value="what">A is what % of B</option></select></label>
+ <label>A<input id="pA" type="number"></label><label>B<input id="pB" type="number"></label>
+ <button id="pGo" class="eq">=</button><output id="pOut" aria-live="polite"></output>
+ <button id="pCopy">Copy</button> <button id="pFav">★ Save</button>
+</section>
+</main>
+<dialog id="history"><h2>History</h2><button data-clear="history">Clear all</button> <button data-close>Close</button><ul id="historyList"></ul></dialog>
+<dialog id="favorites"><h2>Favorites</h2><button data-clear="favorites">Clear all</button> <button data-close>Close</button><ul id="favoritesList"></ul></dialog>
+<div id="toast" role="status"></div>
+<script src="js/scientific.js"></script><script src="js/history.js"></script><script src="js/percentage.js"></script><script src="js/script.js"></script>
+</body></html>

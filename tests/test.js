@@ -1,0 +1,12 @@
+const assert = require('assert');
+const { evaluate: ev, fmt } = require('../js/scientific.js');
+const c = require('../js/percentage.js');
+const cases = { '2+3×4': 14, '(2+3)×4': 20, '10÷4': 2.5, '7−9': -2, '200+10%': 220, '50%': .5, '−2^2': -4, '2^3^2': 512, '5!': 120, '√(16)+∛(27)': 7, '3²+2³': 17, '4^(−1)': .25, 'abs(−5)': 5, 'log(1000)+ln(e)': 4, '2E3': 2000, '17mod5': 2, '2π': 6.28318530718, 'sin(30)': .5, 'cos(60)': .5, 'tan(45)': 1, 'asin(1)': 90, 'acos(0)': 90, 'atan(1)': 45, '0.1+0.2': .3 };
+for (const [e, r] of Object.entries(cases)) assert.strictEqual(Number(fmt(ev(e))), r, e);
+assert.strictEqual(Number(fmt(ev('sin(π÷2)', false))), 1);
+for (const bad of ['1÷0', '2+', '√(−1)', 'tan(90)', '2)', '(−1)!', 'abc']) assert.throws(() => ev(bad), bad);
+assert.strictEqual(c.percent('of', 20, 50), 10);
+assert.strictEqual(c.percent('what', 5, 20), 25);
+assert.strictEqual(c.percent('up', 50, 60), 20);
+assert.strictEqual(c.percent('down', 50, 40), 20);
+console.log('All logic tests passed');
